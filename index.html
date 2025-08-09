@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>米其林奇饗樂園 — Michelin Wonder Feast Park</title>
+  <meta name="description" content="米其林奇饗樂園（虛構）— 結合高級餐飲與主題樂園的夢幻體驗。預約試營運、投資洽談與媒體合作。"/>
+  <!-- Basic styling (clean, responsive) -->
+  <style>
+    :root{
+      --bg: #0f1724;
+      --card: #0b1220;
+      --accent: #f6c84c;
+      --muted: #9aa4b2;
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --radius: 14px;
+      font-family: "Noto Sans TC", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,#071026 0%, #071428 60%);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:56px;height:56px;border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),#ffd27a);
+      display:flex;align-items:center;justify-content:center;color:#0b1220;font-weight:800;
+      box-shadow:0 6px 20px rgba(246,200,76,0.12);
+      font-family:monospace;
+    }
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:0.95rem}
+    nav a.cta{background:var(--accent);color:#071428;padding:8px 12px;border-radius:10px;margin-left:20px;font-weight:600}
+    .hero{
+      display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:34px;
+    }
+    .hero .card{
+      background:var(--glass);padding:28px;border-radius:var(--radius);backdrop-filter: blur(6px);
+      box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+    }
+    h1{font-size:2rem;margin:0 0 8px}
+    .lead{color:var(--muted);margin-bottom:16px}
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      background:linear-gradient(90deg,var(--accent),#ffd27a);
+      color:#071428;padding:12px 18px;border-radius:12px;border:none;font-weight:700;cursor:pointer;
+      box-shadow: 0 6px 18px rgba(246,200,76,0.14);
+    }
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);padding:10px 14px;border-radius:12px}
+    /* right column mockup */
+    .mockup{
+      height:420px;border-radius:14px;background:
+      radial-gradient(600px 180px at 10% 10%, rgba(246,200,76,0.06), transparent 6%),
+      linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      display:flex;flex-direction:column;justify-content:space-between;padding:18px;gap:12px;box-shadow:inset 0 -6px 30px rgba(2,6,23,0.5);
+      border:1px solid var(--glass-2)
+    }
+    .mockup .top{display:flex;justify-content:space-between;align-items:center}
+    .pill{background:rgba(255,255,255,0.03);padding:6px 10px;border-radius:999px;font-size:0.85rem;color:var(--muted)}
+    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+    .feature{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+    .card-spot{background:linear-gradient(180deg,#0b1220, rgba(255,255,255,0.02));padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+    .price{font-weight:800;color:var(--accent);font-size:1.1rem}
+    footer{margin-top:48px;padding:18px 0;border-top:1px dashed rgba(255,255,255,0.03);color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;gap:18px}
+      .mockup{height:300px}
+      .cards{grid-template-columns:repeat(2,1fr)}
+      .feature-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:560px){
+      .cards{grid-template-columns:1fr}
+      nav a{display:none}
+    }
+    /* small interactive touches */
+    .glow{transition:transform .18s ease, box-shadow .18s ease}
+    .glow:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(246,200,76,0.12)}
+    .badge{display:inline-block;background:rgba(255,255,255,0.03);padding:4px 8px;border-radius:999px;font-size:0.8rem;color:var(--muted)}
+    form{display:grid;gap:10px}
+    input,textarea,select{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:10px;color:inherit}
+    .muted{color:var(--muted);font-size:0.95rem}
+    .faq{margin-top:18px}
+    .faq-item{background:var(--card);padding:12px;border-radius:10px;margin-bottom:8px;border:1px solid rgba(255,255,255,0.02)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">MW</div>
+        <div>
+          <div style="font-weight:700">米其林奇饗樂園</div>
+          <div class="muted" style="font-size:0.85rem;margin-top:2px">Michelin Wonder Feast Park — 虛構 • 概念案</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">關於</a>
+        <a href="#features">設施</a>
+        <a href="#menu">招牌餐點</a>
+        <a href="#tickets">票券</a>
+        <a class="cta" href="#reserve">立即預約</a>
+      </nav>
+    </header>
+
+    <main class="hero" role="main">
+      <!-- left: pitch -->
+      <section class="card" aria-labelledby="hero-title">
+        <h1 id="hero-title">把米其林帶進遊樂場 — 一次星級的奇幻饗宴</h1>
+        <p class="lead">結合米其林級料理概念與主題樂園體驗：懸浮餐桌、香氣迷宮、慢煮時光館與午夜食魂巡遊。適合早期合作、媒體曝光、預售票與投資洽談。</p>
+
+        <div class="cta-row">
+          <button class="btn glow" onclick="document.getElementById('reserve').scrollIntoView({behavior:'smooth'})">預約試營運（開放候補）</button>
+          <button class="ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">投資 / 合作洽談</button>
+        </div>
+
+        <div style="margin-top:20px;display:flex;gap:12px;align-items:center">
+          <div class="badge">概念階段</div>
+          <div class="muted">最小可行服務：VIP 內測 + 媒體日</div>
+        </div>
+
+        <div class="feature-grid" aria-hidden="false">
+          <div class="feature">
+            <strong>沉浸式設施</strong>
+            <div class="muted" style="margin-top:6px">互動廚房、夜間巡遊、暗房用餐。</div>
+          </div>
+          <div class="feature">
+            <strong>高端餐飲設計</strong>
+            <div class="muted" style="margin-top:6px">米其林式菜單設計、分子甜點、主廚快閃。</div>
+          </div>
+          <div class="feature">
+            <strong>商業模式</strong>
+            <div class="muted" style="margin-top:6px">門票、餐飲、周邊、企業活動與品牌合作。</div>
+          </div>
+        </div>
+
+        <section style="margin-top:18px">
+          <h3 style="margin:8px 0 6px">早鳥名額</h3>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <div class="card-spot" style="min-width:160px">
+              <div style="font-weight:700">VIP 試營運券</div>
+              <div class="muted" style="margin-top:6px">含限定晚宴、導覽、主廚簽名。</div>
+              <div style="margin-top:8px" class="price">NT$6,800</div>
+            </div>
+            <div class="card-spot" style="min-width:160px">
+              <div style="font-weight:700">雙人早鳥票</div>
+              <div class="muted" style="margin-top:6px">含入園券 + 招牌甜點兌換。</div>
+              <div style="margin-top:8px" class="price">NT$2,400</div>
+            </div>
+            <div class="card-spot" style="min-width:160px">
+              <div style="font-weight:700">企業包場日</div>
+              <div class="muted" style="margin-top:6px">客製主題、品牌曝光方案。</div>
+              <div style="margin-top:8px" class="price">洽詢報價</div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- right: visual mockup -->
+      <aside class="mockup" aria-hidden="true">
+        <div class="top">
+          <div style="display:flex;gap:10px;align-items:center">
+            <div class="pill">★ 預覽 • 概念</div>
+            <div class="pill">試營運候補</div>
+          </div>
+          <div style="font-size:0.85rem" class="muted">限量名額</div>
+        </div>
+
+        <div style="flex:1;display:flex;align-items:center;justify-content:center">
+          <!-- stylized "dish" -->
+          <svg width="260" height="180" viewBox="0 0 260 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1">
+                <stop offset="0" stop-color="#f6c84c"/>
+                <stop offset="1" stop-color="#ffd27a"/>
+              </linearGradient>
+            </defs>
+            <rect x="10" y="20" rx="18" ry="18" width="240" height="140" fill="url(#g1)" opacity="0.12"/>
+            <circle cx="130" cy="90" r="44" fill="rgba(255,255,255,0.03)"/>
+            <circle cx="130" cy="90" r="28" fill="rgba(11,18,32,0.8)"/>
+            <g fill="white" opacity="0.9">
+              <path d="M120 78c0 0 6-10 18-6 12 4 10 18 3 24-7 6-26 16-26 16s-3-14 5-20c8-6 0-10 0-10z" opacity="0.95"/>
+            </g>
+          </svg>
+        </div>
+
+        <div style="display:flex;gap:8px;align-items:center;justify-content:space-between">
+          <div>
+            <div style="font-weight:800">米其林奇饗 • 概念導覽</div>
+            <div class="muted" style="font-size:0.9rem">3 分鐘動畫導覽 & PDF 投資簡報</div>
+          </div>
+          <div>
+            <button class="ghost" onclick="alert('示範：下載概念簡報（虛構）')">下載簡報</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- About / Features / Menu -->
+    <section id="about" style="margin-top:36px">
+      <div class="card" style="padding:20px">
+        <h2>關於專案</h2>
+        <p class="muted">米其林奇饗樂園是一個概念性體驗品牌，目標是把頂級料理的美學帶入主題式沉浸環境。我們用短期快閃、限定試營運、以及企業合作測試市場熱度與商業模式。</p>
+
+        <div class="cards" style="margin-top:18px">
+          <div class="card-spot">
+            <strong>沉浸式餐飲體驗</strong>
+            <div class="muted" style="margin-top:8px">主廚導覽、互動菜單、感官導向用餐。</div>
+          </div>
+          <div class="card-spot">
+            <strong>可擴展商業模式</strong>
+            <div class="muted" style="margin-top:8px">門票、F&B、週邊、企業活動與授權合作。</div>
+          </div>
+          <div class="card-spot">
+            <strong>使用者旅程設計</strong>
+            <div class="muted" style="margin-top:8px">從門票到餐飲再到留存（會員/周邊）的完整體驗。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" style="margin-top:22px">
+      <div class="card">
+        <h2>亮點設施</h2>
+        <ul class="muted" style="margin-top:8px">
+          <li>香氣迷宮 Aroma Maze — 用味道導航的互動路徑</li>
+          <li>漂浮餐桌 Sky Plate — 透明懸浮用餐區（限定場次）</li>
+          <li>時間慢煮館 Slow-Cook Hall — 延展用餐時間的慢煮概念</li>
+          <li>金勺雲霄飛車 & 食物遊行 — 夜間主題巡遊與表演</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="menu" style="margin-top:22px">
+      <div class="card">
+        <h2>虛構招牌餐點（展示用）</h2>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
+          <div class="card-spot" style="min-width:220px">
+            <div style="font-weight:800">月光鵝肝球</div>
+            <div class="muted">透明月光啫喱包覆，切開會微光，享用建議搭配清甜香檳。</div>
+            <div style="margin-top:8px" class="price">NT$880 / 份</div>
+          </div>
+          <div class="card-spot" style="min-width:220px">
+            <div style="font-weight:800">雲端黑松露拉麵</div>
+            <div class="muted">湯頭以慢火松露高湯注入，麵條呈現絲滑雲狀口感。</div>
+            <div style="margin-top:8px" class="price">NT$650 / 份</div>
+          </div>
+          <div class="card-spot" style="min-width:220px">
+            <div style="font-weight:800">隱形提拉米蘇</div>
+            <div class="muted">透明質地的提拉米蘇，使用食用凝膠與濃縮咖啡霧。</div>
+            <div style="margin-top:8px" class="price">NT$550 / 份</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reserve / Contact -->
+    <section id="tickets" style="margin-top:22px">
+      <div class="card" id="reserve">
+        <h2>票券與預約</h2>
+        <p class="muted">現階段開放候補登記與企業包場諮詢。名額有限，先登記先通知。</p>
+
+        <form onsubmit="handleReserve(event)" aria-label="預約表單">
+          <div style="display:flex;gap:8px">
+            <input required name="name" placeholder="姓名" />
+            <input required name="email" type="email" placeholder="電子郵件" />
+          </div>
+          <div style="display:flex;gap:8px;margin-top:6px">
+            <input name="phone" placeholder="電話（選填）" />
+            <select name="type" aria-label="票種">
+              <option value="vip">VIP 試營運券（NT$6,800）</option>
+              <option value="pair">雙人早鳥票（NT$2,400）</option>
+              <option value="corp">企業包場 / 洽詢報價</option>
+            </select>
+          </div>
+          <textarea name="note" rows="3" placeholder="備註 / 希望時段（選填）" style="margin-top:8px"></textarea>
+          <div style="display:flex;gap:10px;margin-top:10px;align-items:center">
+            <button class="btn" type="submit">送出候補登記</button>
+            <div class="muted" style="font-size:0.9rem">我們會在 3 個工作天內回覆。</div>
+          </div>
+        </form>
+      </div>
+
+      <div id="contact" class="card" style="margin-top:14px">
+        <h3>投資 / 媒體 / 合作</h3>
+        <p class="muted">如需媒體合作、餐飲品牌聯名或資金合作，請填寫以下表單或直接寄信至 <strong>hello@mw-park.example</strong>（示範地址）。</p>
+
+        <div class="faq">
+          <div class="faq-item"><strong>Q：</strong>這是實際要找米其林餐廳合作嗎？<br><span class="muted">A：此專案為概念演示；實際合作需依品牌政策與合約談判。</span></div>
+          <div class="faq-item"><strong>Q：</strong>營運地點與時間？<br><span class="muted">A：暫定快閃與季節性營運，具體地點與時間視合作方而定。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 米其林奇饗樂園（虛構） • 概念提案</div>
+      <div class="muted">Design • Startup landing • Demo</div>
+    </footer>
+  </div>
+
+  <script>
+    function handleReserve(e){
+      e.preventDefault();
+      const f = e.target;
+      const data = {
+        name: f.name.value.trim(),
+        email: f.email.value.trim(),
+        phone: f.phone.value.trim(),
+        type: f.type.value,
+        note: f.note.value.trim()
+      };
+      // 在真實專案請把這裡換成 fetch 到你的 API 或表單服務（如 Netlify Forms / Formspree / Google Sheets API）
+      console.log('候補資料', data);
+      alert('感謝你的登記！我們已收到你的候補申請（此為示範）。');
+      f.reset();
+    }
+  </script>
+</body>
+</html>
